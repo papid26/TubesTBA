@@ -2,7 +2,7 @@ import tokenization
 
 print("---- Splitting String ----- \n")
 
-teks = "total<=8 sedangkan biaya<2 tetapi baju yang dibutuhkan==8 tetapi saya = 5;"
+teks = "total<=8888 sedangkan biaya<2 tetapi baju yang dibutuhkan==8 tetapi saya = 5;"
 arrStr = []
 arrToken = []
 teksBaru = ""
@@ -71,7 +71,9 @@ for x in arrStr :
         arrToken.append("ASSIGN")
     elif x == "==" or x == "<=" or x == ">=" or x == "<" or x == ">":
         arrToken.append("REL_OP")
-    elif x == tokenization.isInteger(x) :
+    elif tokenization.isInteger(x) == True :
         arrToken.append("INT_LIT")
+    if tokenization.isVariable(x) == True :
+        arrToken.append("VAR")
 
 print(arrToken)
