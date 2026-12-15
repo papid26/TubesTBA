@@ -1,7 +1,10 @@
+import tokenization
+
 print("---- Splitting String ----- \n")
 
-teks = "total<=8 sedangkan biaya<2 tetapi baju yang dibutuhkan==8;"
+teks = "total<=8 sedangkan biaya<2 tetapi baju yang dibutuhkan==8 tetapi saya = 5;"
 arrStr = []
+arrToken = []
 teksBaru = ""
 
 for x in range(len(teks)):
@@ -60,3 +63,15 @@ if teksBaru != "":
     arrStr.append(teksBaru)
 
 print(arrStr)
+
+
+
+for x in arrStr :
+    if x == "=" :
+        arrToken.append("ASSIGN")
+    elif x == "==" or x == "<=" or x == ">=" or x == "<" or x == ">":
+        arrToken.append("REL_OP")
+    elif x == tokenization.isInteger(x) :
+        arrToken.append("INT_LIT")
+
+print(arrToken)
