@@ -63,9 +63,7 @@ for x in range(len(teks)):
 if teksBaru != "":
     arrStr.append(teksBaru)
 
-print(arrStr)
-
-
+print(arrStr, "\n")
 
 for x in arrStr :
     if tokenization.isAssign(x) == True :
@@ -86,4 +84,4 @@ for x in arrStr :
 if Output == True:
     print(arrToken)
 else:
-    print("Syntax Error")
+    print("**** Syntax Error ****")
