@@ -16,3 +16,17 @@ def isVariable(a):
         if isLetter(x) == False and isInteger(x) == False and x != "-":
             return False
     return True
+
+def isDelimeter(a):
+    if a == "(":
+        return("LPAREN")
+    elif a == ")":
+        return("RPAREN")
+    elif a == "{":
+        return("LBRACE")
+    elif a == "}":
+        return("RBRACE")
+    elif a == ",":
+        return("COMMA")
+    elif a == ";":
+        return("SEMI")

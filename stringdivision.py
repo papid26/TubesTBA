@@ -2,7 +2,7 @@ import tokenization
 
 print("---- Splitting String ----- \n")
 
-teks = "total<=8888 sedangkan biaya<2 tetapi baju yang dibutuhkan==8 tetapi saya = 5;"
+teks = "total<=8888 ,sedangkan biaya<2-1 tetapi halo=5*6 (dibutuhkan==8) tetapi saya = 5+2;"
 arrStr = []
 arrToken = []
 teksBaru = ""
@@ -13,7 +13,7 @@ for x in range(len(teks)):
             arrStr.append(teksBaru)
             teksBaru = ""
 
-    elif teks[x] == "(" or teks[x] == ")" or teks[x] == ";" or teks[x] == "{" or teks[x] == "}":
+    elif teks[x] == "(" or teks[x] == ")" or teks[x] == ";" or teks[x] == "{" or teks[x] == "}" or teks[x] == ",":
         if teksBaru !="":
             arrStr.append(teksBaru)
             arrStr.append(teks[x])
@@ -71,9 +71,13 @@ for x in arrStr :
         arrToken.append("ASSIGN")
     elif x == "==" or x == "<=" or x == ">=" or x == "<" or x == ">":
         arrToken.append("REL_OP")
+    elif x == "+" or x == "-" or x == "/" or x == "*" or x == "%":
+        arrToken.append("ARITH_OP")
+    elif x == "(" or x == ")" or x == ";" or x == "{" or x == "}" or x == ",":
+        arrToken.append(tokenization.isDelimeter(x))
     elif tokenization.isInteger(x) == True :
         arrToken.append("INT_LIT")
-    if tokenization.isVariable(x) == True :
+    elif tokenization.isVariable(x) == True :
         arrToken.append("VAR")
 
 print(arrToken)
