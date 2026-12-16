@@ -1,9 +1,14 @@
 import tokenization
 halo = "total"
 angka = "h32"
-for x in halo :
-    print(ord(x))
+deli = "2"
 
-# print(tokenization.isLetter(""))
 
-print(tokenization.isVariable("halo"))
+# for x in halo :
+#     print(ord(x))
+
+# # print(tokenization.isLetter(""))
+
+# print(tokenization.isVariable("halo"))
+
+print(bool(tokenization.isDelimeter(deli)))

@@ -1,3 +1,20 @@
+def isArithmath(a):
+    if a == "+" or a == "-" or a == "/" or a == "*" or a == "%":
+        return True
+    else:
+        return False
+
+def isAssign(a):
+    if a != "=":
+        return False
+    return True
+
+def isComparison(a):
+    if a == "==" or a == "<=" or a == ">=" or a == "<" or a == ">":
+        return True
+    else :
+        return False
+
 def isInteger(a):
     for x in a:
         if not(ord(x) >= 48 and ord(x) <= 57):
@@ -30,3 +47,9 @@ def isDelimeter(a):
         return("COMMA")
     elif a == ";":
         return("SEMI")
+    else:
+        return False
+
+def isAnomaly(a):
+    if isInteger(a) ==False and isVariable(a) == False and bool(isDelimeter(a)) == False and isArithmath(a) == False and isAssign(a) == False and isComparison(a) == False:
+        return True

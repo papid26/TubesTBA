@@ -2,10 +2,11 @@ import tokenization
 
 print("---- Splitting String ----- \n")
 
-teks = "total<=8888 ,sedangkan biaya<2-1 tetapi halo=5*6 (dibutuhkan==8) tetapi saya = 5+2;"
+teks = "total<=8888 ,sedangkan biaya<2-1 tetapi halo=5*6 (dibutuhkan==8) tetapi saya = 5+2 halo;"
 arrStr = []
 arrToken = []
 teksBaru = ""
+Output = True
 
 for x in range(len(teks)):
     if teks[x] == " ":
@@ -67,11 +68,11 @@ print(arrStr)
 
 
 for x in arrStr :
-    if x == "=" :
+    if tokenization.isAssign(x) == True :
         arrToken.append("ASSIGN")
-    elif x == "==" or x == "<=" or x == ">=" or x == "<" or x == ">":
+    elif tokenization.isComparison(x) == True:
         arrToken.append("REL_OP")
-    elif x == "+" or x == "-" or x == "/" or x == "*" or x == "%":
+    elif tokenization.isArithmath(x) == True:
         arrToken.append("ARITH_OP")
     elif x == "(" or x == ")" or x == ";" or x == "{" or x == "}" or x == ",":
         arrToken.append(tokenization.isDelimeter(x))
@@ -79,5 +80,10 @@ for x in arrStr :
         arrToken.append("INT_LIT")
     elif tokenization.isVariable(x) == True :
         arrToken.append("VAR")
+    elif tokenization.isAnomaly(x) == True :
+        Output = False
 
-print(arrToken)
+if Output == True:
+    print(arrToken)
+else:
+    print("Syntax Error")
