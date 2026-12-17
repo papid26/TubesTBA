@@ -12,3 +12,4 @@ deli = "2"
 # print(tokenization.isVariable("halo"))
 
 print(bool(tokenization.isDelimeter(deli)))
+
