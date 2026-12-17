@@ -53,15 +53,64 @@ setiap string dicek secara berurutan sesuai prioritas oleh fungsi-fungsi DFA yan
 ## Contoh Input & Output Masing-2 Fungsi
 
 1. Fungsi Split
-Contoh Input: 
+
+- Contoh Input: 
 ```teks
 total = (harga + 500) * jumlah;
 ```
 
-Contoh Output: 
+- Contoh Output: 
 ```teks
 ["total", "=", "(", "harga", "+", "500", ")", "*", "jumlah", ";"]
 ```
 
 
 2. Fungsi Multi-DFA (Klasifikasi Menjadi Token)
+
+- Contoh Input ([]string dari Tahap 1):
+```teks
+["total", "=", "(", "harga", "+", "500", ")", "*", "jumlah", ";"]
+```
+
+- Contoh Output:
+```teks
+[VAR, ASSIGN, LPAREN, ID, ARITH_OP, INT_LIT, RPAREN, ARITH_OP, ID, SEMI]
+```
+
+- Contoh Kasus Gagal di Tahap Multi-DFA:
+Jika salah satu input seperti "2total" diuji ke seluruh fungsi DFA menghasilkan rejected (dfaKeyword -> rejected, dfaVariable -> rejected, dfaInteger -> rejected, dst.).Karena semua return rejected, proses berhenti dan langsung output Syntax Error.
+
+## UI Program CLI
+Program dijalankan melalui terminal dengan argumen path file.cpp:
+
+```teks
+go run path/to/input.cpp
+```
+Program mencetak token-token dari kode tersebut pada stdout seperti:
+
+```teks
+VAR, ASSIGN, LPAREN, ID, ARITH_OP, INT_LIT, RPAREN, ARITH_OP, ID, SEMI]
+```
+
+atau
+
+```teks
+syntax error
+```
+
+## Contoh case (Acuan Perancangan CFG)
+- Test Case Valid (Accepted)
+```teks
+total = ( ( harga + 500 ) * jumlah );
+```
+
+- Test Case Tidak Valid (Rejected)
+```teks
+2total = 10 + 3.14;
+```
+
+## Pengumpulan
+Tugas yang dibuat antara lain: 
+1. Rancangan DFA untuk pengenal sintaks dan varibel dalam bentuk STD (manual); 
+2. Kode-kode berisi komponen compilernya (Splitter dan Multi-DFA); 
+3. Kode main untuk memproses sebuah file example.cpp.
