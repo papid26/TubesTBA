@@ -1,3 +1,1 @@
-int harga = 400;
-int jumlah = 2;
-int total = (harga + 500) * jumlah;
+int total = (200 + 500) * 2;
