@@ -1,5 +1,10 @@
 # Tugas Proyek DFA untuk Potongan Kode Bahasa C++
 
+## Anggota Kelompok
+- Rafidh Fitrah Uluelang - 108072530012
+- Haziel Agalio Sapury - 108072530007
+- Ritchie Prudence Mulia Pribadi - 108072500040
+
 ## Gambaran Umum
 Rancang sebuah compiler menggunakan bahasa Go untuk memvalidasi source code dalam subset Bahasa C++. Program melakukan pengecekan penulisan variabel/kode menggunakan multi-DFA.
 
