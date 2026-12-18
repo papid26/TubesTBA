@@ -1,15 +1,28 @@
 import tokenization
 
-print("---- Splitting String ----- \n")
+with open("main.cpp", "r", encoding="utf-8") as file:
+    isi_cpp = file.read()
 
-teks = "total<=8888 ,sedangkan biaya<2-1 tetapi halo=5*6 (dibutuhkan==8) tetapi saya = 5+2 halo;"
+
+print(isi_cpp)
+print(type(isi_cpp))
+
+print("")
+print("---------------------------")
+print("---- Splitting String -----")
+print("---------------------------")
+print("")
+
+teks = isi_cpp
 arrStr = []
 arrToken = []
 teksBaru = ""
 Output = True
 
 for x in range(len(teks)):
-    if teks[x] == " ":
+    y = teks[x -1]
+
+    if teks[x] == " " or teks[x] == "\n":
         if teksBaru != "":  
             arrStr.append(teksBaru)
             teksBaru = ""

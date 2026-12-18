@@ -1,15 +1,46 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+)
 
 func main() {
-	fmt.Print("---- Splitting String -----\n\n")
 
-	teks := "total<=8888 ,sedangkan biaya<2-1 tetapi halo=5*6 (dibutuhkan==8) tetapi saya = 5+2 halo;"
+	teks := ""
 	var arrStr []string
 	var arrToken []string
 	teksBaru := ""
 	output := true
+	
+	if len(os.Args) < 2 {
+		fmt.Println("Cara pakai: go run . path/to/input.cpp")
+		return
+	}
+	filePath := os.Args[1]
+
+	// Membaca seluruh isi file (hasilnya bertipe []byte)
+	data, err := os.ReadFile(filePath)
+	if err != nil {
+		fmt.Printf("Gagal membaca file: %v\n", err)
+		return
+	}
+
+	// Mengubah []byte menjadi string dan menyimpannya di variabel
+	isiFile := string(data)
+
+	// Tes cetak untuk memastikan isi file sudah masuk ke variabel
+	fmt.Println(isiFile)
+
+	teks = teks + isiFile
+
+	fmt.Println()
+	fmt.Println("---------------------------")
+	fmt.Println("---- Splitting String -----")
+	fmt.Println("---------------------------")
+	fmt.Println()
+
+	
 
 	for x := 0; x < len(teks); x++ {
 		ch := string(teks[x])
